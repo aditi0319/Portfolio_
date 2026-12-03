@@ -131,8 +131,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 
 @media(max-width:900px){.hero .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}.stage{min-height:460px;max-width:520px;margin:10px auto 0;width:100%}}
 @media(max-width:680px){
-  nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--maroon);flex-direction:column;padding:8px 16px 16px}
-  nav.open{display:flex}.menu{display:block}.tools{grid-template-columns:minmax(0,1fr)}
+  header nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--maroon);flex-direction:column;padding:8px 16px 16px}
+  header nav.open{display:flex}.menu{display:block}.tools{grid-template-columns:minmax(0,1fr)}
   .exp .card2{grid-template-columns:minmax(0,1fr)}.hero .doodle{display:none}.badge{width:100px;height:100px}.badge b{font-size:28px}
   .lb .pv,.lb .nx{top:auto;bottom:14px}
 }
@@ -200,7 +200,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   <div class="wrap">
     <h2 class="disp">My work</h2>
     <p class="sub">Every design, grouped by category.</p>
-    <nav class="jump" id="jump" aria-label="Jump to a category"></nav>
+    <div class="jump" id="jump" role="navigation" aria-label="Jump to a category"></div>
     <div id="sections"></div>
   </div>
 </section>
