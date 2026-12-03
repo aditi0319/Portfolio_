@@ -1,0 +1,184 @@
+{
+ "categories": [
+  "Social media creatives",
+  "Premium creatives",
+  "Product advertisements",
+  "Cafés, food & drinks",
+  "Jewellery",
+  "Hiring posters",
+  "Instagram stories",
+  "Social media carousels",
+  "Trend & meme posts"
+ ],
+ "items": [
+  {
+   "src": "assets/matcha.jpg",
+   "title": "Iced Matcha launch",
+   "cat": "Product advertisements"
+  },
+  {
+   "src": "assets/kumo-autumn-roast.jpg",
+   "title": "Autumn Roast latte",
+   "cat": "Cafés, food & drinks",
+   "practice": true
+  },
+  {
+   "src": "assets/vollkorn-bakery.jpg",
+   "title": "Vollkorn bakery",
+   "cat": "Cafés, food & drinks"
+  },
+  {
+   "src": "assets/orange-juice.jpg",
+   "title": "Orange juice ad",
+   "cat": "Product advertisements"
+  },
+  {
+   "src": "assets/bubbles-cherry.jpg",
+   "title": "Bubbles cherry soda",
+   "cat": "Product advertisements",
+   "practice": true
+  },
+  {
+   "src": "assets/real-matcha.jpg",
+   "title": "Real Matcha poster",
+   "cat": "Cafés, food & drinks"
+  },
+  {
+   "src": "assets/slow-mornings-cafe.jpg",
+   "title": "Slow Mornings café",
+   "cat": "Cafés, food & drinks"
+  },
+  {
+   "src": "assets/wovey-platter.jpg",
+   "title": "Mix platter",
+   "cat": "Cafés, food & drinks"
+  },
+  {
+   "src": "assets/hungry-fab.jpg",
+   "title": "Hungry? food ad",
+   "cat": "Cafés, food & drinks"
+  },
+  {
+   "src": "assets/comfort-bowl.jpg",
+   "title": "Comfort in a Bowl",
+   "cat": "Cafés, food & drinks"
+  },
+  {
+   "src": "assets/dim-sum-festival.jpg",
+   "title": "Dim Sum food festival",
+   "cat": "Cafés, food & drinks"
+  },
+  {
+   "src": "assets/anthe-flavour-calling.jpg",
+   "title": "Flavour is calling",
+   "cat": "Instagram stories"
+  },
+  {
+   "src": "assets/too-tasty-to-share.jpg",
+   "title": "Too tasty to share",
+   "cat": "Instagram stories"
+  },
+  {
+   "src": "assets/authenticity-fresh.jpg",
+   "title": "Authenticity served fresh",
+   "cat": "Instagram stories"
+  },
+  {
+   "src": "assets/kundan-vs-temple.jpg",
+   "title": "Kundan vs Temple",
+   "cat": "Jewellery"
+  },
+  {
+   "src": "assets/zauv-earrings.jpg",
+   "title": "Gold drop earrings",
+   "cat": "Jewellery"
+  },
+  {
+   "src": "assets/hiraang-earrings.jpg",
+   "title": "Gift that lasts",
+   "cat": "Jewellery"
+  },
+  {
+   "src": "assets/diarose-bracelet.jpg",
+   "title": "Every detail sparkles",
+   "cat": "Jewellery"
+  },
+  {
+   "src": "assets/ring-features.jpg",
+   "title": "Ring feature callouts",
+   "cat": "Jewellery"
+  },
+  {
+   "src": "assets/hiring-red.jpg",
+   "title": "We are hiring",
+   "cat": "Hiring posters"
+  },
+  {
+   "src": "assets/hiring-cat.jpg",
+   "title": "We're hiring",
+   "cat": "Hiring posters",
+   "practice": true
+  },
+  {
+   "src": "assets/hiring-squadtech.jpg",
+   "title": "UI/UX designer hiring",
+   "cat": "Hiring posters"
+  },
+  {
+   "src": "assets/hiring-moreclio.jpg",
+   "title": "Reel editor hiring",
+   "cat": "Hiring posters"
+  },
+  {
+   "src": "assets/gabrielle-perfume.jpg",
+   "title": "Gabrielle perfume ad",
+   "cat": "Premium creatives"
+  },
+  {
+   "src": "assets/neve-fashion.jpg",
+   "title": "Neve campaign",
+   "cat": "Premium creatives"
+  },
+  {
+   "src": "assets/dew-theory-serum.jpg",
+   "title": "Dew Theory serum",
+   "cat": "Premium creatives"
+  },
+  {
+   "src": "assets/black-friday.jpg",
+   "title": "Black Friday promo",
+   "cat": "Social media creatives"
+  },
+  {
+   "src": "assets/genz-glasses.jpg",
+   "title": "GenZ eyewear poster",
+   "cat": "Social media creatives"
+  },
+  {
+   "src": "assets/indian-room.jpg",
+   "title": "Instagram post frame",
+   "cat": "Social media creatives"
+  },
+  {
+   "src": "assets/monday-office.jpg",
+   "title": "Monday at the Office",
+   "cat": "Trend & meme posts"
+  },
+  {
+   "src": "assets/mood-landlord.jpg",
+   "title": "MOOD! split ad",
+   "cat": "Trend & meme posts"
+  },
+  {
+   "src": "assets/timia-1.jpg",
+   "title": "Timia Store campaign",
+   "cat": "Social media carousels",
+   "slides": [
+    "assets/timia-1.jpg",
+    "assets/timia-2.jpg",
+    "assets/timia-3.jpg",
+    "assets/timia-4.jpg"
+   ]
+  }
+ ]
+}

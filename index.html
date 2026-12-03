@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aditi Shrivastava · Portfolio</title>
+<meta name="description" content="Aditi Shrivastava — graphic designer. Social media creatives, café and food posters, jewellery ads, hiring posters, stories and carousels.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud, warm, playful — a designer's lookbook pinned together by hand.
+   IDEA: a maroon pin-board of printed posters with tape, stamps, doodles and checker ribbon.
+   PICTURE: Aditi's photo as a taped print, with a fan of her posters behind it and a spinning "available" stamp.
+   COLOUR and TYPE: maroon #6b0e14 dominant, warm paper support, sunflower #f4c430 accent, pink pop #ff8fa3. Anton display, DM Sans body, Caveat notes.
+   LAYOUT: full-bleed bands, marquee ribbon, category tiles, masonry poster wall, timeline card, lightbox with sideways carousel. */
+:root{color-scheme:light dark;
+  --maroon:#6b0e14;--maroon2:#4c080d;--paper:light-dark(#f6ecdc,#1d1213);--paper2:light-dark(#efe0c8,#2a1a1b);
+  --ink:light-dark(#22100f,#f6ecdc);--soft:light-dark(#5b4542,#cbb8ad);--sun:#f4c430;--cream:#f6ecdc;--pink:#ff8fa3;--hl:light-dark(#6b0e14,#f4c430)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}a{color:inherit}
+.band{padding:clamp(44px,6vw,92px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.02;letter-spacing:.01em;margin:0;text-wrap:balance}
+.hand{font-family:Caveat,cursive;font-weight:700;font-size:26px;line-height:1.1}
+h2.disp{font-size:clamp(40px,6vw,66px);color:var(--hl)}
+.sub{color:var(--soft);margin:8px 0 0;font-size:17px}
+.checker{height:22px;background:conic-gradient(#111 25%,var(--cream) 0 50%,#111 0 75%,var(--cream) 0) 0 0/22px 22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid currentColor;cursor:pointer;font-size:15px;background:none;font-family:inherit}
+.btn.fill{background:var(--sun);color:#22100f;border-color:var(--sun)}
+:is(.btn,.chip,.card,.tile,nav a,.lb button):focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.doodle{position:absolute;pointer-events:none;color:var(--sun)}
+.star{position:absolute;color:var(--sun);line-height:1;pointer-events:none}
+
+header{position:sticky;top:0;z-index:20;background:var(--maroon);color:var(--cream)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1240px;margin:0 auto;padding:12px max(5vw,16px)}
+.logo{font-family:Anton,sans-serif;font-size:24px;text-decoration:none;letter-spacing:.02em}.logo span{color:var(--sun)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:500;font-size:15px}
+nav a:hover{background:rgba(255,255,255,.12)}
+.menu{display:none;background:none;border:0;color:inherit;font-size:26px;width:44px;height:44px;cursor:pointer}
+
+.hero{background:var(--maroon);color:var(--cream);position:relative;overflow:hidden;background-image:radial-gradient(rgba(255,255,255,.07) 1.5px,transparent 1.5px);background-size:22px 22px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center;position:relative}
+.hero h1{font-size:clamp(64px,11.5vw,160px);color:var(--cream)}
+.hero h1 em{font-style:normal;display:block;color:var(--sun);font-size:.42em;letter-spacing:.32em;margin-bottom:.1em}
+.hero .hi{margin:18px 0 6px;color:var(--sun);font-size:30px}
+.lead{font-size:18px;max-width:34em;margin:0 0 22px;color:#f0dccb}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+.roles li{border:1.5px solid rgba(246,236,220,.5);border-radius:999px;padding:5px 14px;font-size:14px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.stage{position:relative;min-height:440px;display:grid;place-items:center}
+.print{position:relative;z-index:2;background:#fff;padding:12px 12px 52px;box-shadow:0 30px 60px -20px rgba(0,0,0,.65);transform:rotate(2deg);width:min(78%,340px)}
+.print img{aspect-ratio:4/5;object-fit:cover;object-position:52% 40%;width:100%}
+.print .hand{position:absolute;left:0;right:0;bottom:12px;text-align:center;color:var(--maroon)}
+.tape{position:absolute;width:96px;height:28px;background:rgba(244,196,48,.85);top:-13px;left:50%;transform:translateX(-50%) rotate(-4deg)}
+.badge{position:absolute;z-index:3;right:6%;top:2%;width:128px;height:128px;border-radius:50%;background:var(--sun);color:var(--maroon);display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.5)}
+.badge svg{position:absolute;inset:0;animation:spin 18s linear infinite}
+.badge b{font-family:Anton;font-size:34px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.ribbon{background:var(--sun);color:var(--maroon);overflow:hidden;white-space:nowrap;transform:rotate(-1deg);margin:-6px -2vw 0;position:relative;top:4px;border-block:3px solid var(--maroon)}
+.ribbon div{display:inline-flex;animation:slide 40s linear infinite;padding:10px 0}
+.ribbon span{font-family:Anton,sans-serif;font-size:26px;padding:0 18px;letter-spacing:.03em}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.about p{font-size:17px;color:var(--soft);max-width:36em}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tool{background:var(--paper2);border-radius:16px;padding:16px 18px;overflow:hidden}
+.tool b{display:block;font-size:17px;margin-bottom:2px}.tool span{color:var(--soft);font-size:14.5px}
+.tool i{float:left;display:grid;place-items:center;width:48px;height:48px;border-radius:12px;margin-right:12px;overflow:hidden;font-style:normal}.tool i svg{width:100%;height:100%;display:block}
+.kit h3{font-family:Anton;font-weight:400;font-size:26px;margin:0 0 12px;color:var(--hl)}.kit .tools+h3{margin-top:26px}
+
+.grid{columns:4 230px;column-gap:clamp(18px,2.6vw,32px);margin-top:18px}
+.card{all:unset;box-sizing:border-box;cursor:zoom-in;display:block;width:100%;position:relative;background:#fff;padding:10px 10px 12px;margin:0 0 clamp(18px,2.6vw,32px);break-inside:avoid;box-shadow:0 16px 34px -18px rgba(60,10,10,.6);transition:transform .25s}
+.card:nth-child(4n+1){transform:rotate(-1.4deg)}.card:nth-child(4n+2){transform:rotate(1deg)}.card:nth-child(4n+3){transform:rotate(-.6deg)}.card:nth-child(4n){transform:rotate(1.4deg)}
+.card:hover{transform:rotate(0) translateY(-6px);z-index:2}
+.card::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:22px;transform:translateX(-50%) rotate(-3deg);background:rgba(244,196,48,.8);z-index:1}
+.card:nth-child(3n+2)::before{background:rgba(255,143,163,.8)}.card:nth-child(3n)::before{background:rgba(246,236,220,.9)}
+.card img{width:100%;height:auto;background:#eee}
+.card .cap{display:flex;justify-content:space-between;gap:8px;padding:9px 3px 0;color:#22100f;font-size:13.5px}
+.card .cap b{font-weight:700}.card .cap span{color:#8a6f68}
+.pill{position:absolute;right:16px;top:16px;background:var(--maroon);color:var(--cream);font:700 12px "DM Sans";padding:4px 10px;border-radius:999px}
+.pill.p{left:16px;right:auto;background:var(--sun);color:#22100f}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.jump a{padding:8px 16px;border-radius:999px;border:2px solid var(--hl);text-decoration:none;font-weight:500;font-size:14.5px}
+.jump a:hover{background:var(--hl);color:var(--paper)}
+.cat{margin-top:clamp(44px,6vw,80px)}
+.cat-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:3px solid var(--hl);padding-bottom:10px;margin-bottom:26px}
+.cat-h h3{font-size:clamp(32px,4.4vw,50px);color:var(--hl)}.cat-h span{color:var(--soft);font-size:15px}
+.cat .grid{margin-top:0}
+.empty{padding:40px;text-align:center;color:var(--soft);border:2px dashed var(--paper2);border-radius:16px}
+
+.exp .card2{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;background:var(--paper2);border-radius:22px;padding:28px;margin-top:22px;border-left:10px solid var(--maroon);position:relative}
+.exp .when{white-space:nowrap;font-family:Anton;font-size:38px;color:var(--hl);line-height:1}.exp .when small{display:block;font:500 14px "DM Sans";color:var(--soft);margin-top:6px}
+.exp h3{margin:0;font-family:Anton;font-weight:400;font-size:30px}.exp h3 span{color:var(--hl)}
+.exp p{margin:8px 0 0;color:var(--soft);max-width:44em}
+
+.range{background:var(--maroon);color:var(--cream);position:relative;overflow:hidden}
+.range h2{color:var(--cream)}.range .sub{color:#f0dccb}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0;list-style:none}
+.tags li{font-family:Anton,sans-serif;font-size:clamp(20px,2.6vw,30px);padding:8px 18px;border-radius:12px;background:var(--maroon2);transform:rotate(var(--r,0deg))}
+.tags li:nth-child(4n+2){background:var(--sun);color:#22100f;--r:-2deg}.tags li:nth-child(5n+3){background:var(--cream);color:var(--maroon);--r:1.5deg}.tags li:nth-child(7n+1){--r:-1deg}
+
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:22px}
+.svc div{background:var(--paper2);border-radius:18px;padding:24px;position:relative}
+.svc div:nth-child(odd){transform:rotate(-.8deg)}.svc div:nth-child(even){transform:rotate(.8deg)}
+.svc h3{font-family:Anton,sans-serif;font-weight:400;font-size:26px;margin:0 0 6px;color:var(--hl)}.svc p{margin:0;color:var(--soft)}
+
+.contact{background:var(--sun);color:#22100f;text-align:center;position:relative;overflow:hidden}
+.contact h2{font-size:clamp(48px,9vw,120px);color:var(--maroon)}
+.contact p{font-size:18px;max-width:30em;margin:14px auto 26px}
+.contact .cta{justify-content:center}.contact .btn{color:var(--maroon)}.contact .btn.dark{background:var(--maroon);color:var(--cream);border-color:var(--maroon)}
+.contact .line{font-size:17px;font-weight:500;margin-top:20px;overflow-wrap:anywhere}
+footer{background:var(--maroon2);color:#e6cfc0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:20px max(5vw,16px)}
+
+.lb{position:fixed;inset:0;z-index:50;background:rgba(20,4,6,.93);display:none;align-items:center;justify-content:center;padding:60px 16px}
+.lb.on{display:flex}
+.lb figure{margin:0;max-width:min(92vw,760px);text-align:center;color:var(--cream)}
+.lb img{max-height:78vh;width:auto;margin:0 auto;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;width:min(88vw,520px);margin:0 auto}
+.strip img{flex:0 0 100%;scroll-snap-align:center;max-height:74vh;object-fit:contain}
+.lb figcaption{margin-top:12px}
+.lb button{position:absolute;background:var(--cream);color:var(--maroon);border:0;width:48px;height:48px;border-radius:50%;font-size:22px;cursor:pointer}
+.lb .x{top:14px;right:14px}.lb .pv{left:14px;top:50%}.lb .nx{right:14px;top:50%}
+
+@media(max-width:900px){.hero .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}.stage{min-height:460px;max-width:520px;margin:10px auto 0;width:100%}}
+@media(max-width:680px){
+  nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--maroon);flex-direction:column;padding:8px 16px 16px}
+  nav.open{display:flex}.menu{display:block}.tools{grid-template-columns:minmax(0,1fr)}
+  .exp .card2{grid-template-columns:minmax(0,1fr)}.hero .doodle{display:none}.badge{width:100px;height:100px}.badge b{font-size:28px}
+  .lb .pv,.lb .nx{top:auto;bottom:14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.badge svg,.ribbon div{animation:none}.card,.tile img{transition:none}}
+</style>
+</head>
+<body id="top">
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#top">ADITI<span>.</span></a>
+    <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav id="nav">
+      <a href="#about">About</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#services">Services</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero band">
+  <div class="wrap">
+    <div>
+      <h1 class="disp"><em>CREATIVE</em>PORTFOLIO</h1>
+      <p class="hand hi">Hello! I'm Aditi Shrivastava</p>
+      <p class="lead">Graphic designer making scroll-stopping posters, social media creatives, stories and ads for cafés, jewellery, beauty and fashion brands.</p>
+      <ul class="roles"><li>Graphic design</li><li>Social media creatives</li><li>Posters &amp; ads</li><li>Stories &amp; carousels</li></ul>
+      <div class="cta"><a class="btn fill" href="#work">See my work</a><a class="btn" href="#contact">Let's work together</a></div>
+    </div>
+    <div class="stage">
+      <div class="print"><span class="tape"></span><img src="assets/aditi.jpg" alt="Aditi Shrivastava smiling in front of a wooden window frame"><span class="hand">that's me ♡</span></div>
+      <div class="badge" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><defs><path id="c" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text font-family="DM Sans" font-weight="700" font-size="11.6" letter-spacing="2" fill="#6b0e14"><textPath href="#c">GRAPHIC DESIGNER • OPEN FOR WORK • </textPath></text></svg>
+        <b>✦</b>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="overflow:hidden;padding-top:8px;background:var(--maroon)"><div class="ribbon" aria-hidden="true"><div id="rib"></div></div></div>
+
+<section class="about band" id="about">
+  <div class="wrap">
+    <div>
+      <h2 class="disp">Hello! I am Aditi</h2>
+      <p>I design visuals that help brands get noticed — from café menus and drink launches to jewellery ads, hiring posts and festive sale creatives. I care about bold type, clean layouts and colours that match the brand, so every post belongs on the feed and makes people stop scrolling.</p>
+      <p>Whether you need one poster or a month of Instagram content, I keep your brand consistent and deliver files ready to post.</p>
+    </div>
+    <div class="kit">
+      <h3>Software</h3>
+      <div class="tools">
+        <div class="tool"><i style="background:#fff;"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="gc" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#00c4cc"/><stop offset="1" stop-color="#7d2ae8"/></linearGradient></defs><circle cx="24" cy="24" r="22" fill="url(#gc)"/><text x="24" y="28.5" text-anchor="middle" font-family="Caveat,Georgia,serif" font-style="italic" font-weight="700" font-size="14" fill="#fff">Canva</text></svg></i><b>Canva</b><span>Posters, carousels, stories</span></div>
+        <div class="tool"><i style="background:#001e36;"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1.5" y="1.5" width="45" height="45" rx="10" fill="none" stroke="#31a8ff" stroke-width="2.2"/><text x="24" y="32" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="24" fill="#31a8ff">Ps</text></svg></i><b>Photoshop</b><span>Retouching, cut-outs, compositing</span></div>
+        <div class="tool"><i style="background:#fff;border:1px solid #e5ddd0"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="translate(12.4 4.5) scale(.62)"><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></g></svg></i><b>Figma</b><span>Layouts, UI and social templates</span></div>
+        <div class="tool"><i style="background:#00005b;"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1.5" y="1.5" width="45" height="45" rx="10" fill="none" stroke="#9999ff" stroke-width="2.2"/><text x="24" y="32" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="24" fill="#9999ff">Ae</text></svg></i><b>After Effects</b><span>Motion posters, animated text</span></div>
+      </div>
+      <h3>AI tools</h3>
+      <div class="tools">
+        <div class="tool"><i style="background:#10a37f;"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2.4"><ellipse cx="24" cy="24" rx="8" ry="15"/><ellipse cx="24" cy="24" rx="8" ry="15" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="8" ry="15" transform="rotate(120 24 24)"/></g></svg></i><b>ChatGPT</b><span>Captions, copy and concept ideas</span></div>
+        <div class="tool"><i style="background:#fff;border:1px solid #e5ddd0"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4285f4"/><stop offset=".55" stop-color="#9b72cb"/><stop offset="1" stop-color="#d96570"/></linearGradient></defs><path fill="url(#gg)" d="M24 3C24 16 32 24 45 24 32 24 24 32 24 45 24 32 16 24 3 24 16 24 24 16 24 3Z"/></svg></i><b>Gemini</b><span>Moodboards and quick visual ideas</span></div>
+      </div>
+  </div>
+</section>
+<div class="checker"></div>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <h2 class="disp">My work</h2>
+    <p class="sub">Every design, grouped by category.</p>
+    <nav class="jump" id="jump" aria-label="Jump to a category"></nav>
+    <div id="sections"></div>
+  </div>
+</section>
+
+<section class="exp band" id="experience" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="disp">Experience</h2>
+    <div id="exp"></div>
+  </div>
+</section>
+<div class="checker"></div>
+
+<section class="range band" id="range">
+  <span class="star" style="top:18%;right:6%;font-size:44px">✦</span>
+  <div class="wrap">
+    <h2 class="disp">Creative, creatives</h2>
+    <p class="sub">The kinds of designs I make for brands and creators.</p>
+    <ul class="tags">
+      <li>Social media creatives</li><li>Café &amp; food posters</li><li>Beverage ads</li><li>Jewellery ads</li>
+      <li>Hiring posters</li><li>Instagram stories</li><li>Carousels</li><li>Premium brand creatives</li>
+      <li>Trend &amp; meme posts</li><li>Festive &amp; sale promos</li><li>Menu cards</li><li>Product advertisements</li>
+    </ul>
+  </div>
+</section>
+<div class="checker"></div>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <h2 class="disp">Services</h2>
+    <p class="sub">Your brand deserves better visuals.</p>
+    <div class="svc">
+      <div><h3>Social media posts</h3><p>Feed posts, carousels and stories that match your brand and keep your page consistent.</p></div>
+      <div><h3>Posters &amp; ads</h3><p>Launch posters, offers and sale creatives with clear prices and a strong call to action.</p></div>
+      <div><h3>Café &amp; jewellery design</h3><p>Dish, drink and menu posters for cafés, and clean luxury layouts for jewellery brands.</p></div>
+      <div><h3>Hiring &amp; announcements</h3><p>Eye-catching "we're hiring" posts and event announcements that get shared.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact band" id="contact">
+  <span class="star" style="top:14%;left:7%;font-size:40px;color:var(--maroon)">✦</span>
+  <span class="star" style="bottom:12%;right:8%;font-size:30px;color:var(--maroon)">✦</span>
+  <div class="wrap">
+    <h2 class="disp">Contact me</h2>
+    <p>Got a project? Let's create something people can't scroll past.</p>
+    <div class="cta" id="links"></div>
+    <p class="line" id="line"></p>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Aditi Shrivastava</span><a href="#top">Back to top ↑</a></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Work preview">
+  <button class="x" id="lbx" aria-label="Close">✕</button>
+  <button class="pv" id="lbp" aria-label="Previous">←</button>
+  <figure><div id="lbm"></div><figcaption id="lbc"></figcaption></figure>
+  <button class="nx" id="lbn" aria-label="Next">→</button>
+</div>
+
+<script>
+{
+/* ===== EDIT HERE =====
+   To add a design: put the image in /assets and add a line to WORK.
+   cat must match one of the names in CATS. Use slides:[...] for a carousel.
+   practice:true shows a small "Practice work" tag; remove it for finished client work. */
+const CONTACT = {
+  whatsapp: "919977532259",
+  phone: "+91 99775 32259",
+  email: "shrivastavaaditi3457@gmail.com",
+  instagram: ""
+};
+let CATS = ["Social media creatives","Premium creatives","Product advertisements","Cafés, food & drinks","Jewellery","Hiring posters","Instagram stories","Social media carousels","Trend & meme posts"];
+const A = n => "assets/" + n + ".jpg";
+let WORK = [
+  {src:A("matcha"),title:"Iced Matcha launch",cat:CATS[2]},
+  {src:A("kumo-autumn-roast"),title:"Autumn Roast latte",cat:CATS[3],practice:true},
+  {src:A("vollkorn-bakery"),title:"Vollkorn bakery",cat:CATS[3]},
+  {src:A("orange-juice"),title:"Orange juice ad",cat:CATS[2]},
+  {src:A("bubbles-cherry"),title:"Bubbles cherry soda",cat:CATS[2],practice:true},
+  {src:A("real-matcha"),title:"Real Matcha poster",cat:CATS[3]},
+  {src:A("slow-mornings-cafe"),title:"Slow Mornings café",cat:CATS[3]},
+  {src:A("wovey-platter"),title:"Mix platter",cat:CATS[3]},
+  {src:A("hungry-fab"),title:"Hungry? food ad",cat:CATS[3]},
+  {src:A("comfort-bowl"),title:"Comfort in a Bowl",cat:CATS[3]},
+  {src:A("dim-sum-festival"),title:"Dim Sum food festival",cat:CATS[3]},
+  {src:A("anthe-flavour-calling"),title:"Flavour is calling",cat:CATS[6]},
+  {src:A("too-tasty-to-share"),title:"Too tasty to share",cat:CATS[6]},
+  {src:A("authenticity-fresh"),title:"Authenticity served fresh",cat:CATS[6]},
+  {src:A("kundan-vs-temple"),title:"Kundan vs Temple",cat:CATS[4]},
+  {src:A("zauv-earrings"),title:"Gold drop earrings",cat:CATS[4]},
+  {src:A("hiraang-earrings"),title:"Gift that lasts",cat:CATS[4]},
+  {src:A("diarose-bracelet"),title:"Every detail sparkles",cat:CATS[4]},
+  {src:A("ring-features"),title:"Ring feature callouts",cat:CATS[4]},
+  {src:A("hiring-red"),title:"We are hiring",cat:CATS[5]},
+  {src:A("hiring-cat"),title:"We're hiring",cat:CATS[5],practice:true},
+  {src:A("hiring-squadtech"),title:"UI/UX designer hiring",cat:CATS[5]},
+  {src:A("hiring-moreclio"),title:"Reel editor hiring",cat:CATS[5]},
+  {src:A("gabrielle-perfume"),title:"Gabrielle perfume ad",cat:CATS[1]},
+  {src:A("neve-fashion"),title:"Neve campaign",cat:CATS[1]},
+  {src:A("dew-theory-serum"),title:"Dew Theory serum",cat:CATS[1]},
+  {src:A("black-friday"),title:"Black Friday promo",cat:CATS[0]},
+  {src:A("genz-glasses"),title:"GenZ eyewear poster",cat:CATS[0]},
+  {src:A("indian-room"),title:"Instagram post frame",cat:CATS[0]},
+  {src:A("monday-office"),title:"Monday at the Office",cat:CATS[8]},
+  {src:A("mood-landlord"),title:"MOOD! split ad",cat:CATS[8]},
+  {src:A("timia-1"),title:"Timia Store campaign",cat:CATS[7],slides:[A("timia-1"),A("timia-2"),A("timia-3"),A("timia-4")]}
+];
+const EXPERIENCE = [
+  {org:"VisualKnights Studio",role:"Graphic Designer",when:"2026",note:"Full-time",desc:"Created engaging designs and managed social media pages — posts, ads and branding, always keeping the brand look consistent."},
+  {org:"CodeCult Studio",role:"Instagram & LinkedIn Handler",when:"2025–2026",note:"Social media",desc:"Handled the studio's Instagram and LinkedIn pages."}
+];
+/* ===================== */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let shown = [], idx = 0;
+const byCat = c => WORK.filter(w => w.cat === c);
+let live;
+function render(){
+live = CATS.map((c,k) => k).filter(k => byCat(CATS[k]).length);
+
+$('#rib').innerHTML = [0,1].map(() => CATS.map(c => `<span>${esc(c)}</span><span>✦</span>`).join('')).join('');
+$('#jump').innerHTML = live.map(k => `<a href="#cat-${k}">${esc(CATS[k])}</a>`).join('');
+$('#sections').innerHTML = live.map(k => { const L = byCat(CATS[k]);
+  return `<section class="cat" id="cat-${k}"><div class="cat-h"><h3 class="disp">${esc(CATS[k])}</h3><span>${L.length} ${L.length>1?'designs':'design'}</span></div>
+  <div class="grid" data-k="${k}">${L.map((w,i) => `<button class="card" data-i="${i}" aria-label="Open ${esc(w.title)}"><img src="${esc(w.src)}" alt="${esc(w.title)}" loading="lazy">
+    ${w.slides ? `<span class="pill">${w.slides.length} slides</span>` : ''}${w.practice ? '<span class="pill p">Practice work</span>' : ''}
+    <div class="cap"><b>${esc(w.title)}</b></div></button>`).join('')}</div></section>`; }).join('');
+}
+render();
+/* The admin page edits works.json; if it can't be loaded the built-in list above is used. */
+fetch('works.json?v=' + Date.now()).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
+  if(d && Array.isArray(d.items) && Array.isArray(d.categories)){ CATS = d.categories; WORK = d.items; render(); }
+}).catch(() => {});
+
+const lb = $('#lb');
+function open(i){
+  idx = (i + shown.length) % shown.length;
+  const w = shown[idx];
+  $('#lbm').innerHTML = w.slides
+    ? `<div class="strip">${w.slides.map((s,k) => `<img src="${esc(s)}" alt="${esc(w.title)} slide ${k+1}">`).join('')}</div>`
+    : `<img src="${esc(w.src)}" alt="${esc(w.title)}">`;
+  $('#lbc').textContent = w.title + ' · ' + w.cat + (w.slides ? ' · scroll sideways for all ' + w.slides.length + ' slides' : '') + (w.practice ? ' · practice work' : '');
+  lb.classList.add('on'); $('#lbx').focus();
+}
+function close(){ lb.classList.remove('on'); $('#lbm').innerHTML = ''; }
+$('#sections').addEventListener('click', e => { const c = e.target.closest('.card'); if(!c) return; shown = byCat(CATS[+c.closest('.grid').dataset.k]); open(+c.dataset.i); });
+$('#lbx').addEventListener('click', close);
+$('#lbp').addEventListener('click', () => open(idx-1));
+$('#lbn').addEventListener('click', () => open(idx+1));
+lb.addEventListener('click', e => { if(e.target === lb) close(); });
+document.addEventListener('keydown', e => {
+  if(!lb.classList.contains('on')) return;
+  if(e.key === 'Escape') close(); if(e.key === 'ArrowLeft') open(idx-1); if(e.key === 'ArrowRight') open(idx+1);
+});
+
+const menu = $('#menu'), nav = $('#nav');
+menu.addEventListener('click', () => { const o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', o); });
+nav.addEventListener('click', e => { if(e.target.tagName === 'A'){ nav.classList.remove('open'); menu.setAttribute('aria-expanded', false); } });
+
+$('#exp').innerHTML = EXPERIENCE.map(x => `<div class="card2"><div class="when">${esc(x.when)}<small>${esc(x.note)}</small></div><div><h3>${esc(x.role)} <span>@ ${esc(x.org)}</span></h3><p>${esc(x.desc)}</p></div></div>`).join('');
+
+const L = [];
+if(CONTACT.whatsapp) L.push(`<a class="btn dark" href="https://wa.me/${esc(CONTACT.whatsapp)}">WhatsApp me</a>`);
+if(CONTACT.email) L.push(`<a class="btn" href="mailto:${esc(CONTACT.email)}">Email</a>`);
+if(CONTACT.phone) L.push(`<a class="btn" href="tel:${esc(CONTACT.phone.replace(/\s/g,''))}">Call</a>`);
+if(CONTACT.instagram) L.push(`<a class="btn" href="${esc(CONTACT.instagram)}">Instagram</a>`);
+$('#links').innerHTML = L.join('');
+$('#line').textContent = [CONTACT.phone, CONTACT.email].filter(Boolean).join('  ·  ');
+$('#yr').textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>

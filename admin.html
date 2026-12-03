@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Portfolio admin</title>
+<style>
+/* Private admin page: adds and removes portfolio posters by committing to the GitHub repo (works.json + assets/). */
+:root{color-scheme:light dark;--bg:light-dark(#f6ecdc,#1d1213);--card:light-dark(#fff,#2a1a1b);--ink:light-dark(#22100f,#f6ecdc);--soft:light-dark(#5b4542,#cbb8ad);--line:light-dark(#e3d3bb,#4a3436);--m:#6b0e14;--sun:#f4c430}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--m);color:#f6ecdc;padding:14px max(5vw,16px);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px;letter-spacing:.02em}
+main{max-width:980px;margin:0 auto;padding:26px max(5vw,16px) 70px}
+h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:30px;margin:0 0 12px;color:var(--m)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h2{color:var(--sun)}}
+:root[data-theme=dark] h2{color:var(--sun)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:22px}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+input[type=text],input[type=password],select{width:100%;min-height:46px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+input[type=file]{width:100%;padding:12px;border:2px dashed var(--line);border-radius:12px;font:inherit}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.chk{display:flex;gap:10px;align-items:center;font-weight:500;margin:14px 0 0}.chk input{width:20px;height:20px}
+button{min-height:46px;padding:0 22px;border-radius:999px;border:2px solid var(--m);background:var(--m);color:#f6ecdc;font:700 15px inherit;font-family:inherit;cursor:pointer}
+button.ghost{background:none;color:var(--ink);border-color:var(--line)}
+button.sm{min-height:40px;padding:0 16px;font-size:14px}
+button.del{background:none;color:#b3261e;border-color:#b3261e}button.del.sure{background:#b3261e;color:#fff}
+button:disabled{opacity:.55;cursor:wait}
+:is(button,input,select,summary):focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.msg{padding:12px 16px;border-radius:12px;margin-top:16px;font-weight:500;overflow-wrap:anywhere}
+.ok{background:#e1f3e4;color:#14501f}.err{background:#fde3e1;color:#8c1a12}.info{background:#fff3cc;color:#5a4300}
+details{margin-top:14px;color:var(--soft)}summary{cursor:pointer;font-weight:700;color:var(--ink)}details ol{padding-left:20px}
+.cat{font-weight:700;margin:22px 0 8px;border-bottom:2px solid var(--line);padding-bottom:6px;display:flex;justify-content:space-between;gap:10px}
+.cat span{color:var(--soft);font-weight:500;font-size:14px}
+.item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.item img{width:64px;height:80px;object-fit:cover;border-radius:8px;background:var(--line)}
+.item b{display:block;overflow-wrap:anywhere}.item small{color:var(--soft)}
+.hide{display:none!important}
+@media(max-width:520px){.item{grid-template-columns:52px minmax(0,1fr)}.item button{grid-column:1/-1}.item img{width:52px;height:66px}}
+</style>
+</head>
+<body>
+<header><b>Portfolio admin</b><button class="ghost sm" id="out" style="color:#f6ecdc;border-color:#f6ecdc66" hidden>Disconnect</button></header>
+<main>
+  <section class="card" id="login">
+    <h2>Connect to your website</h2>
+    <p style="margin:0;color:var(--soft)">This page changes your live website by saving files to its GitHub repository. Your token stays in this browser only.</p>
+    <div class="row">
+      <div><label for="owner">GitHub username</label><input type="text" id="owner" autocomplete="off" autocapitalize="off"></div>
+      <div><label for="repo">Repository name</label><input type="text" id="repo" autocomplete="off" autocapitalize="off"></div>
+      <div><label for="branch">Branch</label><input type="text" id="branch" value="main" autocomplete="off" autocapitalize="off"></div>
+    </div>
+    <label for="token">Access token</label><input type="password" id="token" autocomplete="off" placeholder="github_pat_…">
+    <label class="chk"><input type="checkbox" id="remember"> Remember me on this device</label>
+    <details><summary>How do I get a token?</summary>
+      <ol>
+        <li>On GitHub open Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.</li>
+        <li>Under Repository access choose Only select repositories and pick your portfolio repo.</li>
+        <li>Under Permissions → Repository permissions set Contents to Read and write.</li>
+        <li>Generate, copy the token and paste it above. Never share it with anyone.</li>
+      </ol></details>
+    <p style="margin:18px 0 0"><button id="go">Connect</button></p>
+    <div class="msg err hide" id="lerr"></div>
+  </section>
+
+  <div id="app" class="hide">
+    <section class="card">
+      <h2>Add a poster</h2>
+      <label for="files">Photo (choose several for a carousel)</label>
+      <input type="file" id="files" accept="image/*" multiple>
+      <div class="row">
+        <div><label for="title">Title</label><input type="text" id="title" placeholder="e.g. Diwali sale poster"></div>
+        <div><label for="cat">Category</label><select id="cat"></select></div>
+      </div>
+      <div id="newwrap" class="hide"><label for="newcat">New category name</label><input type="text" id="newcat"></div>
+      <label class="chk hide" id="carwrap"><input type="checkbox" id="car" checked> Show these photos as one swipeable carousel</label>
+      <label class="chk"><input type="checkbox" id="prac"> Mark as "Practice work"</label>
+      <p style="margin:18px 0 0"><button id="add">Add to website</button></p>
+      <div class="msg hide" id="amsg"></div>
+    </section>
+    <section class="card">
+      <h2>Your posters <span id="count" style="font-size:16px;color:var(--soft)"></span></h2>
+      <div id="list"></div>
+      <div class="msg hide" id="lmsg"></div>
+    </section>
+  </div>
+</main>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY = 'portfolioAdmin';
+let cfg = {owner:'',repo:'',branch:'main',token:''}, works = null, busy = false;
+
+function show(el, text, cls){ el.textContent = text; el.className = 'msg ' + cls; el.classList.remove('hide'); }
+function hide(el){ el.classList.add('hide'); }
+const b64 = s => btoa(unescape(encodeURIComponent(s)));
+const unb64 = s => decodeURIComponent(escape(atob(s.replace(/\n/g,''))));
+
+async function api(path, opt = {}){
+  const r = await fetch('https://api.github.com/repos/' + encodeURIComponent(cfg.owner) + '/' + encodeURIComponent(cfg.repo) + path, {
+    ...opt, headers: {Accept:'application/vnd.github+json', Authorization:'Bearer ' + cfg.token, 'X-GitHub-Api-Version':'2022-11-28', ...(opt.body ? {'Content-Type':'application/json'} : {})}});
+  if(!r.ok){ let m = ''; try{ m = (await r.json()).message; }catch(e){} const e = new Error(m || r.statusText); e.status = r.status; throw e; }
+  return r.status === 204 ? null : r.json();
+}
+function nice(e){
+  if(e.status === 401) return 'GitHub did not accept the token. Check that you copied all of it and that it has not expired.';
+  if(e.status === 403) return 'GitHub refused the request. Make sure the token has Contents: Read and write permission for this repository.';
+  if(e.status === 404) return 'Could not find the repository or works.json. Check the username, repository name and branch, and make sure works.json is uploaded to the top level of the repo.';
+  return e.message || 'Something went wrong.';
+}
+const ref = () => '?ref=' + encodeURIComponent(cfg.branch);
+async function getWorks(){ const f = await api('/contents/works.json' + ref()); return {sha:f.sha, data:JSON.parse(unb64(f.content))}; }
+const putFile = (path, content, msg, sha) => api('/contents/' + path, {method:'PUT', body:JSON.stringify({message:msg, content, branch:cfg.branch, ...(sha ? {sha} : {})})});
+async function delFile(path, msg){ const f = await api('/contents/' + path + ref()); return api('/contents/' + path, {method:'DELETE', body:JSON.stringify({message:msg, sha:f.sha, branch:cfg.branch})}); }
+async function saveWorks(mutate, msg){
+  for(let t = 0; t < 3; t++){
+    const {sha, data} = await getWorks(); mutate(data);
+    try{ await putFile('works.json', b64(JSON.stringify(data, null, 1)), msg, sha); return data; }
+    catch(e){ if((e.status !== 409 && e.status !== 422) || t === 2) throw e; }
+  }
+}
+function toJpeg(file, max = 1000){
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { const k = Math.min(1, max / im.width), c = document.createElement('canvas');
+      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', .84).split(',')[1]); };
+    im.onerror = () => rej(new Error('Could not read the image ' + file.name));
+    im.src = url;
+  });
+}
+const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'design';
+
+function renderApp(){
+  const d = works, cats = d.categories;
+  $('#cat').innerHTML = cats.map(c => `<option>${esc(c)}</option>`).join('') + '<option value="__new">＋ New category…</option>';
+  $('#count').textContent = '(' + d.items.length + ')';
+  $('#list').innerHTML = cats.map(c => { const L = d.items.filter(w => w.cat === c); if(!L.length) return '';
+    return `<div class="cat">${esc(c)}<span>${L.length}</span></div>` + L.map(w => `<div class="item"><img src="${esc(w.src)}" alt="" onerror="this.style.visibility='hidden'"><div><b>${esc(w.title)}</b><small>${w.slides ? w.slides.length + ' slides' : 'single image'}${w.practice ? ' · practice work' : ''}</small></div><button class="del sm" data-src="${esc(w.src)}">Delete</button></div>`).join(''); }).join('') || '<p style="color:var(--soft)">No posters yet.</p>';
+}
+async function connect(){
+  cfg = {owner:$('#owner').value.trim(), repo:$('#repo').value.trim(), branch:$('#branch').value.trim() || 'main', token:$('#token').value.trim()};
+  if(!cfg.owner || !cfg.repo || !cfg.token){ show($('#lerr'), 'Fill in your username, repository name and token.', 'err'); return; }
+  $('#go').disabled = true; hide($('#lerr'));
+  try{
+    works = (await getWorks()).data;
+    try{ if($('#remember').checked) localStorage.setItem(KEY, JSON.stringify(cfg)); else localStorage.removeItem(KEY); }catch(e){}
+    $('#login').classList.add('hide'); $('#app').classList.remove('hide'); $('#out').hidden = false; renderApp();
+  }catch(e){ show($('#lerr'), nice(e), 'err'); }
+  $('#go').disabled = false;
+}
+$('#go').addEventListener('click', connect);
+$('#out').addEventListener('click', () => { try{ localStorage.removeItem(KEY); }catch(e){} $('#token').value = ''; $('#app').classList.add('hide'); $('#login').classList.remove('hide'); $('#out').hidden = true; });
+$('#cat').addEventListener('change', () => $('#newwrap').classList.toggle('hide', $('#cat').value !== '__new'));
+$('#files').addEventListener('change', () => $('#carwrap').classList.toggle('hide', $('#files').files.length < 2));
+
+$('#add').addEventListener('click', async () => {
+  if(busy) return;
+  const files = [...$('#files').files], title = $('#title').value.trim(), amsg = $('#amsg');
+  let cat = $('#cat').value; if(cat === '__new') cat = $('#newcat').value.trim();
+  if(!files.length) return show(amsg, 'Choose a photo first.', 'err');
+  if(!title) return show(amsg, 'Give the poster a title.', 'err');
+  if(!cat) return show(amsg, 'Choose or name a category.', 'err');
+  busy = true; $('#add').disabled = true;
+  try{
+    const stamp = Date.now().toString(36), paths = [];
+    for(let i = 0; i < files.length; i++){
+      show(amsg, 'Uploading photo ' + (i + 1) + ' of ' + files.length + '…', 'info');
+      const path = 'assets/' + slug(title) + '-' + stamp + (files.length > 1 ? '-' + (i + 1) : '') + '.jpg';
+      await putFile(path, await toJpeg(files[i]), 'Add poster: ' + title); paths.push(path);
+    }
+    const practice = $('#prac').checked ? {practice:true} : {};
+    const items = paths.length > 1 && $('#car').checked ? [{src:paths[0], title, cat, slides:paths, ...practice}]
+      : paths.map((src, i) => ({src, title: paths.length > 1 ? title + ' ' + (i + 1) : title, cat, ...practice}));
+    show(amsg, 'Updating your website…', 'info');
+    works = await saveWorks(d => { if(!d.categories.includes(cat)) d.categories.push(cat); d.items.push(...items); }, 'Add to portfolio: ' + title);
+    renderApp(); $('#files').value = ''; $('#title').value = ''; $('#newcat').value = ''; $('#carwrap').classList.add('hide');
+    show(amsg, 'Added. Your live website updates in about a minute — refresh it then.', 'ok');
+  }catch(e){ show(amsg, nice(e), 'err'); }
+  busy = false; $('#add').disabled = false;
+});
+
+$('#list').addEventListener('click', async e => {
+  const b = e.target.closest('.del'); if(!b || busy) return;
+  if(!b.classList.contains('sure')){ b.classList.add('sure'); b.textContent = 'Sure? Delete'; setTimeout(() => { b.classList.remove('sure'); b.textContent = 'Delete'; }, 4000); return; }
+  busy = true; b.disabled = true; const lmsg = $('#lmsg'), src = b.dataset.src; show(lmsg, 'Deleting…', 'info');
+  try{
+    const old = works.items.find(w => w.src === src); let after;
+    works = await saveWorks(d => { d.items = d.items.filter(w => w.src !== src); after = d.items; }, 'Remove from portfolio: ' + (old ? old.title : src));
+    const used = new Set(after.flatMap(w => [w.src, ...(w.slides || [])]));
+    for(const f of (old && old.slides) || [src]) if(!used.has(f) && f.startsWith('assets/')){ try{ await delFile(f, 'Remove image ' + f); }catch(e){} }
+    renderApp(); show(lmsg, 'Deleted. Your live website updates in about a minute.', 'ok');
+  }catch(e){ show(lmsg, nice(e), 'err'); b.disabled = false; }
+  busy = false;
+});
+
+// Fill in what we can: guess owner/repo from the site address, restore a remembered login.
+const h = location.hostname, p = location.pathname.split('/').filter(Boolean);
+if(h.endsWith('.github.io')){ $('#owner').value = h.split('.')[0]; if(p[0] && !p[0].endsWith('.html')) $('#repo').value = p[0]; else $('#repo').value = h; }
+try{ const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if(s){ $('#owner').value = s.owner; $('#repo').value = s.repo; $('#branch').value = s.branch; $('#token').value = s.token; $('#remember').checked = true; } }catch(e){}
+}
+</script>
+</body>
+</html>
